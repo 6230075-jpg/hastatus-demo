@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הסטטוס במייל | מסונן. נקי. מרתק.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Frank+Ruhl+Libre:wght@500;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3ee;--card:#fffefa;--ink:#0e1016;--ink-2:#3b3f4c;--ink-3:#5d6170;--hair:rgba(14,16,22,.13);
+  --blue:#2350d6;--blue-2:#1a3fae;--navy:#0b2350;--gold:#e2b94f;--dark:#0e1016;
+  --disp:Karantina,"Frank Ruhl Libre",serif;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:"IBM Plex Sans Hebrew",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;}
+html{scrollbar-color:var(--ink) var(--bg);}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px;}
+a{color:inherit;text-underline-offset:4px;}
+img{display:block;}
+p,li{text-wrap:pretty;}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px;}
+.prog{position:fixed;top:0;right:0;left:0;height:3px;background:var(--blue);z-index:150;transform-origin:100% 50%;transform:scaleX(var(--sp,0));}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;font:700 19px/1.2 var(--sans);text-decoration:none;color:#fff;background:var(--ink);
+  padding:18px 30px;border-radius:999px;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s;box-shadow:0 14px 30px -14px rgba(14,16,22,.6);}
+.btn::before{content:"";position:absolute;inset:0;background:var(--blue);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;}
+.btn:hover::before{transform:none;}
+.btn:active{transform:scale(.97);}
+.btn svg{width:21px;height:21px;transition:transform .4s var(--ease);}
+.btn:hover svg{transform:translateX(-5px);}
+.btn-gold{background:var(--gold);color:var(--ink);}
+.btn-gold::before{background:#fff;}
+.btn-sm{font-size:15px;padding:10px 20px;}
+
+/* top */
+.top{position:sticky;top:0;z-index:100;background:rgba(244,243,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.brand img{width:44px;height:44px;border-radius:50%;}
+.brand b{font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:-.01em;white-space:nowrap;}
+.top nav{display:flex;align-items:center;gap:28px;}
+.top nav a.l{font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;position:relative;}
+.top nav a.l::after{content:"";position:absolute;right:0;left:0;bottom:-3px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--ease);}
+.top nav a.l:hover::after{transform:none;}
+.top .date{font-size:14px;color:var(--ink-3);font-weight:500;}
+
+/* hero */
+.hero{padding:52px 0 90px;position:relative;overflow-x:clip;}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;}
+.hl{font-family:var(--disp);font-size:clamp(76px,9.4vw,150px);line-height:.86;letter-spacing:-.005em;}
+.hl .ln{display:block;overflow:hidden;padding-bottom:.04em;}
+.hl .ln span{display:block;}
+.hl .ln:nth-child(2){color:var(--blue);}
+.lead{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.55;color:var(--ink-2);max-width:30em;margin:30px 0 36px;}
+.perks{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:20px 0 0;font-weight:600;font-size:16px;color:var(--ink-2);}
+.perks li{display:flex;align-items:center;gap:7px;}
+.perks svg{width:17px;height:17px;color:var(--blue);}
+.legal{font-size:13px;color:var(--ink-3);margin:14px 0 0;max-width:36em;}
+.proof{display:flex;gap:34px;margin-top:34px;padding-top:24px;border-top:1px solid var(--hair);}
+.proof div{display:flex;align-items:baseline;gap:10px;}
+.proof b{font-family:var(--disp);font-size:54px;line-height:1;unicode-bidi:isolate;}
+.proof span{font-size:16px;color:var(--ink-2);font-weight:500;white-space:nowrap;}
+
+.stack{position:relative;height:540px;perspective:1400px;}
+.stack .rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--ease);}
+.ic{position:absolute;left:50%;top:50%;width:310px;height:420px;margin:-210px 0 0 -155px;border-radius:18px;box-shadow:0 40px 60px -30px rgba(14,16,22,.45),0 2px 6px rgba(14,16,22,.08);overflow:hidden;}
+.ic.c3{background:var(--gold);transform:translateZ(-80px) translate(-70px,26px) rotate(-11deg);display:grid;place-items:center;}
+.ic.c3 b{font-family:var(--disp);font-size:82px;line-height:.88;text-align:center;color:var(--ink);}
+.ic.c2{background:var(--navy);transform:translateZ(-40px) translate(62px,-18px) rotate(8deg);display:grid;place-items:center;}
+.ic.c2 img{width:170px;height:170px;border-radius:50%;box-shadow:0 0 0 10px rgba(255,255,255,.06);}
+.ic.c1{background:var(--card);transform:translateZ(20px) rotate(-2deg);padding:22px 22px 0;}
+.mm{text-align:center;}
+.mm b{display:block;font-family:var(--serif);font-weight:900;font-size:36px;line-height:1;}
+.mm i{display:block;height:6px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:12px 0 7px;}
+.mm small{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink-3);}
+.ic.c1 h4{font-family:var(--disp);font-weight:700;font-size:50px;line-height:.92;margin:18px 0 14px;}
+.ic.c1 h4 em{font-style:normal;color:var(--blue);}
+.ls{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;}
+.ls i{display:block;height:6px;border-radius:3px;background:rgba(14,16,22,.14);}
+.ls i:nth-child(3n){width:72%;}
+.ic.c1 .new{position:absolute;top:16px;left:16px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.spin{position:absolute;left:-6px;bottom:10px;width:136px;height:136px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none;z-index:3;transition:transform .5s var(--ease),background .3s;box-shadow:0 20px 40px -18px rgba(14,16,22,.7);}
+.spin:hover{transform:scale(1.08);background:var(--blue);}
+.spin svg.ring{position:absolute;inset:8px;width:120px;height:120px;animation:rot 14s linear infinite;}
+.spin svg.ar{width:34px;height:34px;}
+@keyframes rot{to{transform:rotate(-360deg);}}
+
+/* marquee */
+.mq{border-block:1px solid var(--ink);overflow:hidden;padding:10px 0;background:var(--bg);}
+.mq .tr{display:flex;width:max-content;transform:translateX(var(--mx,0px));}
+.mq span{display:flex;align-items:center;font-family:var(--disp);font-size:clamp(70px,9vw,132px);line-height:1;white-space:nowrap;}
+.mq em{font-style:normal;padding:0 10px;}
+.mq em.o{color:transparent;-webkit-text-stroke:1.6px var(--ink);}
+.mq i{width:22px;height:22px;background:var(--blue);transform:rotate(45deg);margin:0 34px;flex:none;}
+
+/* inbox scene */
+.scene{height:380vh;position:relative;}
+.stage{position:sticky;top:72px;height:calc(100vh - 72px);max-width:1280px;margin:0 auto;padding:0 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;overflow:hidden;}
+.stage h2{font-family:var(--disp);font-size:clamp(60px,6.6vw,104px);line-height:.9;}
+.stage h2 em{font-style:normal;color:var(--blue);}
+.caps{list-style:none;margin:34px 0 0;padding:0;position:relative;}
+.caps li{display:grid;grid-template-columns:4px 1fr;gap:18px;padding:16px 0;opacity:.32;transition:opacity .5s;}
+.caps li i{background:var(--hair);border-radius:4px;position:relative;overflow:hidden;}
+.caps li i::after{content:"";position:absolute;inset:0;background:var(--blue);transform-origin:50% 0;transform:scaleY(var(--f,0));}
+.caps li.on{opacity:1;}
+.caps b{display:block;font-family:var(--serif);font-weight:900;font-size:27px;line-height:1.2;}
+.caps span{font-size:17px;color:var(--ink-2);}
+.objbox{display:grid;place-items:center;height:100%;}
+.obj{position:relative;width:520px;height:640px;transform:scale(var(--k,1));}
+.phone{position:absolute;left:110px;top:10px;width:300px;height:620px;border-radius:46px;background:var(--ink);padding:11px;box-shadow:0 50px 80px -40px rgba(14,16,22,.55);
+  transform:translateY(calc((1 - var(--ph,1))*90px));opacity:var(--ph,1);}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;background:#fff;overflow:hidden;}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-size:12px;font-weight:700;}
+.sig{direction:ltr;display:flex;align-items:flex-end;gap:2px;height:11px;}.sig i{width:3px;background:var(--ink);border-radius:1px;}.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.isl{position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;background:var(--ink);border-radius:20px;}
+.ibx{padding:20px 16px 0;}
+.ibx h5{margin:0 0 12px;font-size:24px;font-weight:700;}
+.srch{height:34px;border-radius:10px;background:#f0f0f3;margin-bottom:8px;}
+.slot{height:calc(var(--sl,0)*72px);overflow:hidden;}
+.row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee;height:72px;}
+.row .av{width:40px;height:40px;border-radius:50%;background:#e7e8ee;flex:none;}
+.row .tx{flex:1;}
+.row .tx i{display:block;height:7px;border-radius:4px;background:#e2e3ea;margin:5px 0;}
+.row .tx i:first-child{width:46%;background:#cfd1db;}
+.row .tx i:last-child{width:78%;}
+.row.nw .th{width:40px;height:52px;border-radius:5px;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18);flex:none;padding:5px;opacity:var(--th,0);}
+.row.nw .th i{display:block;height:3px;background:var(--ink);margin-bottom:3px;}
+.row.nw .th i:nth-child(2){height:1px;}
+.row.nw .th i:nth-child(n+3){height:2px;background:#ccc;}
+.row.nw b{display:block;font-size:14px;line-height:1.3;}
+.row.nw span{font-size:12px;color:var(--ink-3);}
+.row.nw .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none;}
+.ntf{position:absolute;top:42px;left:10px;right:10px;background:rgba(245,245,248,.96);backdrop-filter:blur(8px);border-radius:18px;padding:11px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.35);
+  transform:translateY(calc((1 - var(--nt,0))*-130px));z-index:4;}
+.ntf img{width:36px;height:36px;border-radius:9px;}
+.ntf b{display:block;font-size:13px;line-height:1.25;}
+.ntf span{font-size:12px;color:var(--ink-3);}
+.open{position:absolute;inset:0;background:#fff;z-index:5;transform:translateY(calc((1 - var(--op,0))*102%));padding:46px 16px 0;}
+.open .oh{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.open .oh img{width:38px;height:38px;border-radius:50%;}
+.open .oh b{display:block;font-size:14px;}
+.open .oh span{font-size:12px;color:var(--ink-3);}
+.open .mm{margin:16px 0 8px;}
+.open .mm b{font-size:30px;}
+.open ul{list-style:none;margin:10px 0 0;padding:0;}
+.open li{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:14px;font-weight:700;}
+.open li svg{width:30px;height:30px;padding:6px;border-radius:8px;background:#eef2fd;color:var(--blue);flex:none;}
+.open li span{display:block;font-size:12px;font-weight:500;color:var(--ink-3);}
+.paper{position:absolute;left:30px;top:120px;width:260px;height:340px;background:var(--card);border-radius:10px;padding:18px 18px 0;z-index:6;transform-origin:50% 50%;
+  box-shadow:0 30px 50px -24px rgba(14,16,22,.5);opacity:var(--pa,1);
+  transform:translate(var(--px,0px),var(--py,0px)) rotate(var(--pr,-8deg)) scale(var(--ps,1));}
+.paper h4{font-family:var(--disp);font-size:42px;line-height:.92;margin:14px 0 12px;}
+.paper h4 em{font-style:normal;color:var(--blue);}
+
+/* horizontal issue */
+.hz{height:340vh;position:relative;background:var(--dark);color:#fff;}
+.hz .pin{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden;display:flex;align-items:center;}
+.hz .rail{display:flex;gap:28px;padding:0 36px;width:max-content;transform:translateX(var(--hx,0px));}
+.pnl{flex:none;width:min(470px,82vw);height:min(560px,calc(100vh - 150px));border-radius:26px;padding:34px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#1a1d26;}
+.pnl.intro{background:transparent;padding:34px 0;width:min(520px,86vw);justify-content:center;}
+.pnl.intro h2{font-family:var(--disp);font-size:clamp(70px,8vw,124px);line-height:.88;color:#fff;}
+.pnl.intro h2 em{font-style:normal;color:var(--gold);}
+.pnl.intro p{font-family:var(--serif);font-size:22px;color:#c9cdd8;margin:20px 0 0;max-width:20em;}
+.pnl svg.big{width:74px;height:74px;color:var(--gold);}
+.pnl h3{font-family:var(--disp);font-size:clamp(64px,6vw,92px);line-height:.9;margin-top:auto;color:#fff;}
+.pnl p{font-family:var(--serif);font-size:21px;color:#c9cdd8;margin:14px 0 0;}
+.pnl.b{background:var(--blue);}
+.pnl.b p{color:#dfe6fb;}
+.pnl.g{background:var(--gold);color:var(--ink);}
+.pnl.g h3,.pnl.g svg.big{color:var(--ink);}
+.pnl.g p{color:#3b3220;}
+.pnl .wm{position:absolute;left:-30px;top:-40px;font-family:var(--disp);font-size:300px;line-height:1;opacity:.07;pointer-events:none;}
+
+/* why */
+.why{padding:110px 0 100px;}
+.why .hd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:50px;}
+.why h2{font-family:var(--disp);font-size:clamp(64px,7vw,110px);line-height:.9;}
+.why .hd p{font-family:var(--serif);font-size:22px;color:var(--ink-2);margin:0;max-width:26em;}
+.rows{border-top:1px solid var(--ink);}
+.wr{position:relative;display:grid;grid-template-columns:72px 1fr 1fr;gap:28px;align-items:center;padding:30px 20px;border-bottom:1px solid var(--hair);isolation:isolate;transition:color .4s;}
+.wr::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease);}
+.wr:hover{color:#fff;}
+.wr:hover::before{transform:none;}
+.wr svg{width:44px;height:44px;color:var(--blue);transition:color .4s,transform .5s var(--ease);}
+.wr:hover svg{color:var(--gold);transform:rotate(-8deg) scale(1.1);}
+.wr h3{font-family:var(--disp);font-size:clamp(40px,4vw,58px);line-height:.95;}
+.wr p{margin:0;font-size:18px;color:var(--ink-2);transition:color .4s;}
+.wr:hover p{color:#cfd3dc;}
+
+/* adv */
+.adv{position:relative;background:var(--dark);color:#d9dde6;padding:110px 0;overflow:hidden;}
+.adv::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--ax,70%) var(--ay,40%),rgba(226,185,79,.16),transparent 70%);pointer-events:none;}
+.adv::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask:radial-gradient(ellipse at 70% 40%,#000,transparent 75%);mask:radial-gradient(ellipse at 70% 40%,#000,transparent 75%);}
+.adv .wrap{position:relative;z-index:1;}
+.adv h2{font-family:var(--disp);color:#fff;font-size:clamp(62px,7.4vw,118px);line-height:.92;max-width:11em;}
+.adv h2 em{font-style:normal;color:var(--gold);unicode-bidi:isolate;font-variant-numeric:tabular-nums;}
+.adv .txt{font-family:var(--serif);font-size:23px;max-width:34em;margin:26px 0 40px;color:#c4c9d5;}
+.adv .row2{display:grid;grid-template-columns:1fr auto;gap:30px 70px;align-items:end;border-top:1px solid rgba(255,255,255,.14);padding-top:34px;}
+.adv ul{list-style:none;margin:0;padding:0;}
+.adv li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:18px;}
+.adv li svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:5px;}
+.adv .mail{display:block;margin-top:14px;font-size:16px;}
+.adv .mail a{color:#fff;font-weight:700;}
+
+/* final */
+.final{padding:120px 0 40px;text-align:center;}
+.final h2{font-family:var(--disp);font-size:clamp(84px,12vw,190px);line-height:.85;}
+.final h2 em{font-style:normal;color:var(--blue);}
+.final p{font-family:var(--serif);font-size:24px;color:var(--ink-2);margin:20px 0 36px;}
+.foot{margin-top:100px;border-top:1px solid var(--ink);padding:22px 0 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-3);}
+
+/* cursor */
+.cur{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--blue);pointer-events:none;z-index:300;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,opacity .3s;opacity:0;}
+.cur.on{opacity:1;}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(35,80,214,.12);}
+
+/* motion */
+.js .hl .ln span{animation:up 1.1s var(--ease) both;}
+.js .hl .ln:nth-child(2) span{animation-delay:.12s;}
+@keyframes up{from{transform:translateY(105%);}}
+.js .lead,.js .cta{animation:fd 1s var(--ease) .35s both;}
+@keyframes fd{from{opacity:0;transform:translateY(18px);filter:blur(6px);}}
+.js .ic{animation:deal 1.2s var(--ease) both;}
+.js .ic.c3{animation-delay:.25s;}.js .ic.c2{animation-delay:.4s;}.js .ic.c1{animation-delay:.55s;}
+@keyframes deal{from{opacity:0;transform:translateY(320px) rotate(24deg) scale(.8);}}
+.js .spin{animation:pop .8s cubic-bezier(.2,.9,.3,1.3) 1.1s both;}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-90deg);}}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*90ms);}
+.js .rv.in{opacity:1;transform:none;}
+
+@media (max-width:1000px){
+  .top nav a.l,.top .date{display:none;}
+  .hero{padding:44px 0 60px;}
+  .hero .wrap{grid-template-columns:1fr;gap:20px;}
+  .stack{height:470px;}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;gap:0;padding-top:26px;}
+  .stage h2{font-size:54px;}
+  .caps{margin-top:14px;min-height:92px;}
+  .caps li{position:absolute;inset:0 0 auto 0;padding:0;opacity:0;}
+  .caps li.on{opacity:1;}
+  .caps b{font-size:22px;}.caps span{font-size:16px;}
+  .objbox{display:block;position:relative;}.obj{position:absolute;top:0;left:50%;margin-left:-220px;transform-origin:220px 0;}
+  .why .hd{grid-template-columns:1fr;}
+  .wr{grid-template-columns:52px 1fr;}
+  .wr p{grid-column:2;}
+  .adv .row2{grid-template-columns:1fr;}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px;}
+  body{font-size:17px;}
+  .top .wrap{height:64px;}
+  .brand img{width:38px;height:38px;}
+  .brand b{font-size:20px;}
+  .stage,.hz .pin{top:64px;height:calc(100vh - 64px);}
+  .stage{padding:22px 18px 0;}
+  .hl{font-size:21vw;}
+  .lead{font-size:20px;margin:22px 0 28px;}
+  .cta .btn{width:100%;justify-content:center;}
+  .proof{gap:22px;}.proof b{font-size:44px;}.proof span{font-size:14px;}
+  .stack{height:430px;transform:scale(.86);transform-origin:50% 0;margin-bottom:-50px;}
+  .spin{width:112px;height:112px;left:0;}
+  .spin svg.ring{width:96px;height:96px;}
+  .hz .rail{padding:0 18px;gap:16px;}
+  .pnl{padding:26px;}
+  .why{padding:80px 0 70px;}
+  .wr{padding:24px 6px;gap:16px;}
+  .adv{padding:80px 0;}
+  .adv .btn{width:100%;justify-content:center;}
+  .final{padding:90px 0 30px;}
+  .final .btn{width:100%;justify-content:center;}
+}
+@media (pointer:coarse){.cur{display:none;}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+  .js .rv{opacity:1;transform:none;}
+  .scene,.hz{height:auto;}
+  .stage,.hz .pin{position:relative;top:0;height:auto;padding-top:60px;padding-bottom:60px;}
+  .hz .rail{flex-wrap:wrap;width:auto;}
+  .caps li{position:static;opacity:1;}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top"><img alt="" src="https://he.mesereser.com/Externals/ckfinder/userfiles/User12806/images/hastatus-logo.png" width="44" height="44"><b>הסטטוס במייל</b></a>
+<nav>
+<span class="date" id="hdate"></span>
+<a class="l" href="#how">איך זה מגיע</a>
+<a class="l" href="#issue">מה בגיליון</a>
+<a class="l" href="#adv">פרסום אצלנו</a>
+<a class="btn btn-sm" href="https://activepage.co.il/Mail/CountLink.aspx?CID=dp7DfH4ZN5GfO6YJroy6Ag%3d%3d&Ref=xVL6%2ff6TkIC4yvDa6ARIGO%2fY7IzuGyvjZjqs9kq%2btQqq9Y%2bHjZuT0zmzWX3UY0t1W3vkb9RYYjy%2fXDJgbcakp%2bK64yW2dSECRHtiToxUjjpdS0aSKPEPOk4E0Qe4Xh%2frAeKVUOya4ObAGxb8ET6Xxp87VzoHUjH9k1XyUuNBJo%2frQW%2bFeb7CstI%2fastYfyXbkFWFa%2bE5xtVefYpbNyatVwdEMBBcF9wIyhfZ8Y2e2WWo9F3HuLXP2wEpKSLvZYVT08vdGh5supEiQ48Si7wncHkOdeK%2bKgw0Zvq4B6iHyOO4FbeS3prqtGCwMwKiNL7Z3dlqfyDb6oJIV8UhmE62v3RO1nenhzW%2bp30xggwwm8JuKnR9XDZsVZmsdeDp2m3dSSH1kyvlJhUV0aB5QVP464zxtmHPhSytpn88LNQUZlbZBLBpzdg31rltb7bnrTz3HRr2ss%2fGcVgpdzqgJbMGKSncoK7gP8e1KDVxcVnz%2fDfIslSvzOgkba42uj45a%2bDYkY4Mh814PgPhLwVmgNE8fDdcUpxg1ZBVIrhpB5kzsz13qucjVwaYB2IBB%2f3IMIm3vpnA37JBvGiKdti3G0dZVfzv0MXMsyUSWXiOhvuB5kaywYdCUhze%2b9brOTiurspgtapnj7tFmPVG11zJ9inxtljo8AkjaLbaUH2zRmQ6TSmu9%2f44u%2bWxLPLQk63TgNVQ1%2fBMLb4wWltXNgDQE49ukv%2bZMZ3OK4ZzxHogJCksqTyVUDpITiPy5abodkMSgE%2bNAIYLnXbrpiUJTUJvOBQnDXOxPn%2fpb5ynK8tmmdGwgzme0e4e6m1INHds382ToFa7cUGNNB5IxLMjwSMUGMuFnf0tBljvauiJmvyphpJTqZTCl4AZ75BE8lFgbFL3FwdIHWa04E92WybQE0I9MS%2fdOaUsc79O%2fl5tOgV5hdAHV787%2bA%2feA02epqIUzb1eXmOOX1nHKTFRaeTKQ8zQBY2GxS7XcjjSogoQNuJV%2fvLmiD%2fd5drmcVbybd5uz8MiXMdATkHWTteH4o%2bcJaWd8UvRL9qxXEJEcZ8IHjcC1cJun6gzrfIgK8exDiEkvgcVEyz4axXkpJUZBuTu7%2f%2byPtKx978Ya0OyET8ukphY5kNJT4vIaAZjFJfpl%2bpwJU%2fjClhxsp9HLTjpysqQZVA0VFFVhivXpd5%2fnMaT49%2ficCJya6%2b%2fGSEGmxTQooctcuex7MBAaTa1GUtI8O%2bI5BeVYRTMWEcOslug0JyxnZu07BPG1VMkGZkTFU%2fLSVe31tG5Vcz%2bwTQ1SRXdJeeEh1lcDy6OzP1KFpJriFUsMFRB1HMqoOZW%2bV3fDDUgtBhGwY2rEleQHFFnNF6XAibjDDjfraNLsAtrhsCvdvbRhuHLW0RmzNHLEoZZz6TY7SB6RcvJygBmsJ6Mr%2fKxKOY%3d">הצטרפות חינם</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<h1 class="hl"><span class="ln"><span>החדשות מגיעות אליכם.</span></span><span class="ln"><span>לא אתם אליהן.</span></span></h1>
+<p class="lead">חדשות, אקטואליה, חשיפות ומדורי תוכן בגיליון אחד מסונן ונקי, שנוחת ישר בתיבת המייל. בלי לגלול ולגלול, ובלי להיחשף לפגעי האינטרנט.</p>
+<div class="cta">
+<a class="btn" href="https://activepage.co.il/Mail/CountLink.aspx?CID=dp7DfH4ZN5GfO6YJroy6Ag%3d%3d&Ref=xVL6%2ff6TkIC4yvDa6ARIGO%2fY7IzuGyvjZjqs9kq%2btQqq9Y%2bHjZuT0zmzWX3UY0t1W3vkb9RYYjy%2fXDJgbcakp%2bK64yW2dSECRHtiToxUjjpdS0aSKPEPOk4E0Qe4Xh%2frAeKVUOya4ObAGxb8ET6Xxp87VzoHUjH9k1XyUuNBJo%2frQW%2bFeb7CstI%2fastYfyXbkFWFa%2bE5xtVefYpbNyatVwdEMBBcF9wIyhfZ8Y2e2WWo9F3HuLXP2wEpKSLvZYVT08vdGh5supEiQ48Si7wncHkOdeK%2bKgw0Zvq4B6iHyOO4FbeS3prqtGCwMwKiNL7Z3dlqfyDb6oJIV8UhmE62v3RO1nenhzW%2bp30xggwwm8JuKnR9XDZsVZmsdeDp2m3dSSH1kyvlJhUV0aB5QVP464zxtmHPhSytpn88LNQUZlbZBLBpzdg31rltb7bnrTz3HRr2ss%2fGcVgpdzqgJbMGKSncoK7gP8e1KDVxcVnz%2fDfIslSvzOgkba42uj45a%2bDYkY4Mh814PgPhLwVmgNE8fDdcUpxg1ZBVIrhpB5kzsz13qucjVwaYB2IBB%2f3IMIm3vpnA37JBvGiKdti3G0dZVfzv0MXMsyUSWXiOhvuB5kaywYdCUhze%2b9brOTiurspgtapnj7tFmPVG11zJ9inxtljo8AkjaLbaUH2zRmQ6TSmu9%2f44u%2bWxLPLQk63TgNVQ1%2fBMLb4wWltXNgDQE49ukv%2bZMZ3OK4ZzxHogJCksqTyVUDpITiPy5abodkMSgE%2bNAIYLnXbrpiUJTUJvOBQnDXOxPn%2fpb5ynK8tmmdGwgzme0e4e6m1INHds382ToFa7cUGNNB5IxLMjwSMUGMuFnf0tBljvauiJmvyphpJTqZTCl4AZ75BE8lFgbFL3FwdIHWa04E92WybQE0I9MS%2fdOaUsc79O%2fl5tOgV5hdAHV787%2bA%2feA02epqIUzb1eXmOOX1nHKTFRaeTKQ8zQBY2GxS7XcjjSogoQNuJV%2fvLmiD%2fd5drmcVbybd5uz8MiXMdATkHWTteH4o%2bcJaWd8UvRL9qxXEJEcZ8IHjcC1cJun6gzrfIgK8exDiEkvgcVEyz4axXkpJUZBuTu7%2f%2byPtKx978Ya0OyET8ukphY5kNJT4vIaAZjFJfpl%2bpwJU%2fjClhxsp9HLTjpysqQZVA0VFFVhivXpd5%2fnMaT49%2ficCJya6%2b%2fGSEGmxTQooctcuex7MBAaTa1GUtI8O%2bI5BeVYRTMWEcOslug0JyxnZu07BPG1VMkGZkTFU%2fLSVe31tG5Vcz%2bwTQ1SRXdJeeEh1lcDy6OzP1KFpJriFUsMFRB1HMqoOZW%2bV3fDDUgtBhGwY2rEleQHFFnNF6XAibjDDjfraNLsAtrhsCvdvbRhuHLW0RmzNHLEoZZz6TY7SB6RcvJygBmsJ6Mr%2fKxKOY%3d">להצטרפות מהירה לחצו כאן<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+<ul class="perks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בחינם</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>לחיצה אחת</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מתחילים מהגיליון הבא</li>
+</ul>
+<p class="legal">שליחת המייל מהווה הסכמה לקבלת דיוור הכולל תוכן ופרסומות. אפשר להסיר את עצמכם בכל עת בלחיצה אחת.</p>
+<div class="proof"><div><b dir="ltr">8,000+</b><span>מנויים פעילים</span></div><div><b dir="ltr">71%</b><span>פותחים כל מהדורה</span></div></div>
+</div>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="rig">
+<div class="ic c3"><b>מסונן.<br>נקי.<br>מרתק.</b></div>
+<div class="ic c2"><img alt="" src="https://he.mesereser.com/Externals/ckfinder/userfiles/User12806/images/hastatus-logo.png"></div>
+<div class="ic c1"><span class="new">חדש</span><div class="mm"><b>הסטטוס במייל</b><i></i><small><span>מסונן. נקי. מרתק.</span><span>גיליון חדש</span></small></div><h4>החדשות מגיעות <em>אליכם.</em></h4><div class="ls"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<a class="spin" href="https://activepage.co.il/Mail/CountLink.aspx?CID=dp7DfH4ZN5GfO6YJroy6Ag%3d%3d&Ref=xVL6%2ff6TkIC4yvDa6ARIGO%2fY7IzuGyvjZjqs9kq%2btQqq9Y%2bHjZuT0zmzWX3UY0t1W3vkb9RYYjy%2fXDJgbcakp%2bK64yW2dSECRHtiToxUjjpdS0aSKPEPOk4E0Qe4Xh%2frAeKVUOya4ObAGxb8ET6Xxp87VzoHUjH9k1XyUuNBJo%2frQW%2bFeb7CstI%2fastYfyXbkFWFa%2bE5xtVefYpbNyatVwdEMBBcF9wIyhfZ8Y2e2WWo9F3HuLXP2wEpKSLvZYVT08vdGh5supEiQ48Si7wncHkOdeK%2bKgw0Zvq4B6iHyOO4FbeS3prqtGCwMwKiNL7Z3dlqfyDb6oJIV8UhmE62v3RO1nenhzW%2bp30xggwwm8JuKnR9XDZsVZmsdeDp2m3dSSH1kyvlJhUV0aB5QVP464zxtmHPhSytpn88LNQUZlbZBLBpzdg31rltb7bnrTz3HRr2ss%2fGcVgpdzqgJbMGKSncoK7gP8e1KDVxcVnz%2fDfIslSvzOgkba42uj45a%2bDYkY4Mh814PgPhLwVmgNE8fDdcUpxg1ZBVIrhpB5kzsz13qucjVwaYB2IBB%2f3IMIm3vpnA37JBvGiKdti3G0dZVfzv0MXMsyUSWXiOhvuB5kaywYdCUhze%2b9brOTiurspgtapnj7tFmPVG11zJ9inxtljo8AkjaLbaUH2zRmQ6TSmu9%2f44u%2bWxLPLQk63TgNVQ1%2fBMLb4wWltXNgDQE49ukv%2bZMZ3OK4ZzxHogJCksqTyVUDpITiPy5abodkMSgE%2bNAIYLnXbrpiUJTUJvOBQnDXOxPn%2fpb5ynK8tmmdGwgzme0e4e6m1INHds382ToFa7cUGNNB5IxLMjwSMUGMuFnf0tBljvauiJmvyphpJTqZTCl4AZ75BE8lFgbFL3FwdIHWa04E92WybQE0I9MS%2fdOaUsc79O%2fl5tOgV5hdAHV787%2bA%2feA02epqIUzb1eXmOOX1nHKTFRaeTKQ8zQBY2GxS7XcjjSogoQNuJV%2fvLmiD%2fd5drmcVbybd5uz8MiXMdATkHWTteH4o%2bcJaWd8UvRL9qxXEJEcZ8IHjcC1cJun6gzrfIgK8exDiEkvgcVEyz4axXkpJUZBuTu7%2f%2byPtKx978Ya0OyET8ukphY5kNJT4vIaAZjFJfpl%2bpwJU%2fjClhxsp9HLTjpysqQZVA0VFFVhivXpd5%2fnMaT49%2ficCJya6%2b%2fGSEGmxTQooctcuex7MBAaTa1GUtI8O%2bI5BeVYRTMWEcOslug0JyxnZu07BPG1VMkGZkTFU%2fLSVe31tG5Vcz%2bwTQ1SRXdJeeEh1lcDy6OzP1KFpJriFUsMFRB1HMqoOZW%2bV3fDDUgtBhGwY2rEleQHFFnNF6XAibjDDjfraNLsAtrhsCvdvbRhuHLW0RmzNHLEoZZz6TY7SB6RcvJygBmsJ6Mr%2fKxKOY%3d" aria-label="הצטרפות חינם" tabindex="-1">
+<svg class="ring" viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><text fill="#fff" font-family="IBM Plex Sans Hebrew,sans-serif" font-weight="700" font-size="13" direction="ltr" unicode-bidi="bidi-override"><textPath href="#cp" textLength="286" lengthAdjust="spacing"> · םניח תופרטצה · םניח תופרטצה</textPath></text></svg>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M7 8v9h9"/></svg>
+</a>
+</div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr">
+<span><em>מסונן</em><i></i><em class="o">נקי</em><i></i><em>מרתק</em><i></i><em class="o">ישר למייל</em><i></i><em>בחינם</em><i></i><em class="o">בלי לגלול</em><i></i></span>
+<span><em>מסונן</em><i></i><em class="o">נקי</em><i></i><em>מרתק</em><i></i><em class="o">ישר למייל</em><i></i><em>בחינם</em><i></i><em class="o">בלי לגלול</em><i></i></span>
+<span><em>מסונן</em><i></i><em class="o">נקי</em><i></i><em>מרתק</em><i></i><em class="o">ישר למייל</em><i></i><em>בחינם</em><i></i><em class="o">בלי לגלול</em><i></i></span>
+</div></div>
+
+<section class="scene" id="how" aria-label="איך הגיליון מגיע אליכם">
+<div class="stage">
+<div>
+<h2>מהמערכת<br><em>ישר לתיבה.</em></h2>
+<ol class="caps">
+<li class="on"><i></i><div><b>הגיליון נערך ומסונן</b><span>כל מה שקרה, מסודר בגיליון אחד נקי.</span></div></li>
+<li><i></i><div><b>נוחת לכם בתיבת המייל</b><span>בכל מהדורה, בחינם, בלי לחפש.</span></div></li>
+<li><i></i><div><b>פותחים, והכול לפניכם</b><span>חדשות, חשיפות, תיעודים ומדורי תוכן במקום אחד.</span></div></li>
+</ol>
+</div>
+<div class="objbox" aria-hidden="true">
+<div class="obj">
+<div class="phone"><div class="scr">
+<div class="isl"></div>
+<div class="sb"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+<div class="ibx">
+<h5>דואר נכנס</h5>
+<div class="srch"></div>
+<div class="slot"><div class="row nw"><div class="th"><i></i><i></i><i></i><i></i><i></i></div><div class="tx"><b>הסטטוס במייל</b><span>הגיליון החדש הגיע</span></div><span class="dot"></span></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+<div class="row"><span class="av"></span><div class="tx"><i></i><i></i><i></i></div></div>
+</div>
+<div class="ntf"><img alt="" src="https://he.mesereser.com/Externals/ckfinder/userfiles/User12806/images/hastatus-logo.png"><div><b>הסטטוס במייל</b><span>הגיליון החדש הגיע לתיבה שלכם</span></div></div>
+<div class="open">
+<div class="oh"><img alt="" src="https://he.mesereser.com/Externals/ckfinder/userfiles/User12806/images/hastatus-logo.png"><div><b>הסטטוס במייל</b><span>אליי</span></div></div>
+<div class="mm"><b>הסטטוס במייל</b><i></i><small><span>מסונן. נקי. מרתק.</span><span>גיליון חדש</span></small></div>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><div>חדשות ואקטואליה<span>כל מה שקרה, מסוכם ומעודכן</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><div>חשיפות והדלפות<span>הסיפורים שמאחורי הכותרות</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><div>תיעודים וסרטונים<span>בדרייב, בג׳מבו מייל או בהורדה</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/></svg><div>מדורי תוכן ושוק ההון<span>צרכנות, כלכלה ועוד</span></div></li>
+</ul>
+</div>
+</div></div>
+<div class="paper"><div class="mm"><b>הסטטוס במייל</b><i></i><small><span>מסונן. נקי. מרתק.</span><span>גיליון חדש</span></small></div><h4>החדשות מגיעות <em>אליכם.</em></h4><div class="ls"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="hz" id="issue" aria-label="מה בגיליון">
+<div class="pin">
+<div class="rail">
+<div class="pnl intro"><h2>מה מחכה<br>לכם <em>בגיליון?</em></h2><p>ארבעה מדורים קבועים, בכל מהדורה מחדש.</p></div>
+<article class="pnl"><span class="wm">חדשות</span><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><h3>חדשות ואקטואליה</h3><p>כל מה שקרה, מסוכם ומעודכן, בלי להסתובב בין אתרים.</p></article>
+<article class="pnl b"><span class="wm">חשיפות</span><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>חשיפות והדלפות</h3><p>הסיפורים שמאחורי הכותרות, ישר אליכם.</p></article>
+<article class="pnl"><span class="wm">תיעוד</span><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><h3>תיעודים וסרטונים</h3><p>לצפייה בדרייב, בג׳מבו מייל או בהורדה ישירה. איך שנוח לכם.</p></article>
+<article class="pnl g"><span class="wm">מדורים</span><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/></svg><h3>מדורי תוכן ושוק ההון</h3><p>צרכנות, כלכלה ועוד, במדורים קבועים.</p></article>
+</div>
+</div>
+</section>
+
+<section class="why">
+<div class="wrap">
+<div class="hd"><h2 class="rv">למה דווקא<br>במייל?</h2><p class="rv" style="--d:1">מהדורה קבועה שמגיעה אליכם, במקום לחפש חדשות ברשת. רק התוכן שחשוב לכם, בלי כל השאר.</p></div>
+<div class="rows">
+<div class="wr rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>בלי לגלול ובלי להיחשף</h3><p>הכול מסונן ונקי, מסודר במהדורה אחת. בלי פגעי האינטרנט בדרך.</p></div>
+<div class="wr rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><h3>סרטונים בכל דרך שנוחה לכם</h3><p>תיעודים וסרטונים לצפייה בדרייב, בג׳מבו מייל או בהורדה ישירה.</p></div>
+<div class="wr rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/><path d="M12 14v2"/></svg><h3>חסומים? גם אתם בפנים</h3><p>כפתור מיוחד לקוראים עם אינטרנט מוגבל, כך שהמהדורה מגיעה לכולם.</p></div>
+<div class="wr rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><h3>בחינם, ומסירים בלחיצה</h3><p>ההצטרפות בחינם, ואפשר להסיר את עצמכם בכל עת בלחיצה אחת.</p></div>
+</div>
+</div>
+</section>
+
+<section class="adv" id="adv">
+<div class="wrap">
+<h2 class="rv"><em dir="ltr" data-to="8000" data-suf="+">8,000+</em> מנויים פעילים. <em dir="ltr" data-to="71" data-suf="%">71%</em> פותחים כל מהדורה.</h2>
+<p class="txt rv" style="--d:1">רוצים להגיע לאלפי משפחות? פרסמו אצלנו. הסטטוס במייל מגיע ישירות לתיבות המייל של קהל חרדי רחב ונאמן, קהל שקשה להגיע אליו בכל ערוץ אחר.</p>
+<div class="row2 rv" style="--d:2">
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>מודעה בתוך המהדורה: תמונה, טקסט וקישור ישיר לאתר או למייל</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>עיצוב והתאמת המודעה לקהל, עלינו</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>כפתור «חסומים?» לקוראים עם אינטרנט מוגבל, כך שגם הם מגיעים אליכם</li>
+</ul>
+<div>
+<a class="btn btn-gold" href="https://activepage.co.il/Mail/CountLink.aspx?CID=dp7DfH4ZN5GfO6YJroy6Ag%3d%3d&Ref=xVL6%2ff6TkIC4yvDa6ARIGO%2fY7IzuGyvjZjqs9kq%2btQqq9Y%2bHjZuT0zmzWX3UY0t1W3vkb9RYYjy%2fXDJgbcakp%2bK64yW2dSECRHtiToxUjjpdS0aSKPEPOtsRd4ZNu1IE%2bQHVn66NBiB7266chPH4ZXtdGMVRuGscQyaN7%2fuq3K22cum4tRux7zDPKZbs%2bWKJ01VzJ15E8dKFFwpOYjC1jxTmWs%2bHKEZc5fZVMe%2fz1p3CG5JeJxRgPLp9tUsHQrVh7mAa1iQOl%2bSw0STkgKNqPbWi1llMgXas1Uw47JNa4%2bVhExNnKfLBOmmkTQNCNdcrB72fAe0SZmeGtfZyg9Jvy20yW4UN3xl1K%2f5XtKsrBxOMmD8L9WU71qL%2bm0yKyfnICXBshyLbXMsud%2fXCrxNIt46fIxtPlnFYcA0dNMX92xyfIxr1qn8bpgPju41b6gvNKM5udv7XRnnZh6vK%2bt6EWktaMiYvpLZiaRscnUef56mXnPv1lxRLsimjxV2nczQc%2fy79a4D0T9LVuQDd6wAeoNPnxlUIhN275r5pdubYPg2t0hm9CwMJ09XhFtIlYx1yQrRhmBoWnThA0ouTZD%2f4zTBGwtu9Ug7SiyYRfhlt7IOj9vFYIEvDUPlNZZ%2f7AWJJp8l%2bfH0Q148BJdbaeWuFlhsCXx34T%2fgvxunucdeGi7Wx%2bGqe2LR2PJWqelUhN1JQttH2OunPf5yCXunVB9VHpguJiLaRS9PpJhjJ0QQHXADFs3Hcu26eqBK6zy6tgM14Hx6SFoy8VGWwM8VZOQTyUBBQviF5D9FYFDuhEse6jjHQDbFQMeF5USh%2fGwlbDEA7S5CaKQJFZisB4JmYppiYMtnpEdxBfH%2fb2%2fQ9qOttFD4NrQ5zbgDyeuqzWyQNLdI9KJCB4hZqfXSKGkEZTvOAFBl5TwGtXxiQDKFGUILNq%2bCynbhgJK4HeKIQ7ITaMSqqiEBOvfp2lT9WobGTzNJA4H7hW3iEOSg3v7cQiATMnKqijnKm4KtkDMNYtMmmRN8V3nJwQz9qOokAKXgD%2fhBcZeDhaJoDVZq8%2flO7LFGt4RlkwNJGwSFg2ii6zu96fSfcEqdDL8iZ36aPh3om42vDjb%2bKLeQ%2bdhdZoInRQ3l8lZhKD8ODBOBnVsVjKYxBULQ0Lcy2ZDMBwHOgz9%2fXsqrHPN2D7vhykaPEuieH9Zn%2f0N%2fLXWmqBTMqKR0MzSiAE1DTafILyZlBp2QWoPufvGrQfzWHwTa4Db9jMpNNqRdylzZlxTlHo9tv2BCcB5GDcfyUpPdokTV6HM8eqEHrgV1t3qD7l6yKVBf3XL7%2fiVyfXgBkSlTdyyvcPoyr%2byHzaRhvOq106KNxlqerJ8ECB8DIw55p%2bYSWisriZY1R7amUh2kjndx2OmyDEUKhMrlg4TduMp%2b0O8KJxn6p53eQJKIH7hlGbrQpF2xaZe%2fgkP0ZDEsrWs4xHANqU3ifdeo6AGVErw6aLoz3t8yl64Q9G3FvE%2f%2bPsykmLe3ZnemeZvzHq9x4%2fDtHYJJUImmlueRwsnTM">לפרטים ומחירון לחצו כאן<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+<span class="mail">או כתבו לנו: <a href="mailto:hzyuzim455@gmail.com">hzyuzim455@gmail.com</a></span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+<h2 class="rv">עוד לא<br><em>מנויים?</em></h2>
+<p class="rv" style="--d:1">הגיליון הבא כבר בדרך. שמרו לעצמכם מקום בתיבה.</p>
+<a class="btn rv" style="--d:2" href="https://activepage.co.il/Mail/CountLink.aspx?CID=dp7DfH4ZN5GfO6YJroy6Ag%3d%3d&Ref=xVL6%2ff6TkIC4yvDa6ARIGO%2fY7IzuGyvjZjqs9kq%2btQqq9Y%2bHjZuT0zmzWX3UY0t1W3vkb9RYYjy%2fXDJgbcakp%2bK64yW2dSECRHtiToxUjjpdS0aSKPEPOk4E0Qe4Xh%2frAeKVUOya4ObAGxb8ET6Xxp87VzoHUjH9k1XyUuNBJo%2frQW%2bFeb7CstI%2fastYfyXbkFWFa%2bE5xtVefYpbNyatVwdEMBBcF9wIyhfZ8Y2e2WWo9F3HuLXP2wEpKSLvZYVT08vdGh5supEiQ48Si7wncHkOdeK%2bKgw0Zvq4B6iHyOO4FbeS3prqtGCwMwKiNL7Z3dlqfyDb6oJIV8UhmE62v3RO1nenhzW%2bp30xggwwm8JuKnR9XDZsVZmsdeDp2m3dSSH1kyvlJhUV0aB5QVP464zxtmHPhSytpn88LNQUZlbZBLBpzdg31rltb7bnrTz3HRr2ss%2fGcVgpdzqgJbMGKSncoK7gP8e1KDVxcVnz%2fDfIslSvzOgkba42uj45a%2bDYkY4Mh814PgPhLwVmgNE8fDdcUpxg1ZBVIrhpB5kzsz13qucjVwaYB2IBB%2f3IMIm3vpnA37JBvGiKdti3G0dZVfzv0MXMsyUSWXiOhvuB5kaywYdCUhze%2b9brOTiurspgtapnj7tFmPVG11zJ9inxtljo8AkjaLbaUH2zRmQ6TSmu9%2f44u%2bWxLPLQk63TgNVQ1%2fBMLb4wWltXNgDQE49ukv%2bZMZ3OK4ZzxHogJCksqTyVUDpITiPy5abodkMSgE%2bNAIYLnXbrpiUJTUJvOBQnDXOxPn%2fpb5ynK8tmmdGwgzme0e4e6m1INHds382ToFa7cUGNNB5IxLMjwSMUGMuFnf0tBljvauiJmvyphpJTqZTCl4AZ75BE8lFgbFL3FwdIHWa04E92WybQE0I9MS%2fdOaUsc79O%2fl5tOgV5hdAHV787%2bA%2feA02epqIUzb1eXmOOX1nHKTFRaeTKQ8zQBY2GxS7XcjjSogoQNuJV%2fvLmiD%2fd5drmcVbybd5uz8MiXMdATkHWTteH4o%2bcJaWd8UvRL9qxXEJEcZ8IHjcC1cJun6gzrfIgK8exDiEkvgcVEyz4axXkpJUZBuTu7%2f%2byPtKx978Ya0OyET8ukphY5kNJT4vIaAZjFJfpl%2bpwJU%2fjClhxsp9HLTjpysqQZVA0VFFVhivXpd5%2fnMaT49%2ficCJya6%2b%2fGSEGmxTQooctcuex7MBAaTa1GUtI8O%2bI5BeVYRTMWEcOslug0JyxnZu07BPG1VMkGZkTFU%2fLSVe31tG5Vcz%2bwTQ1SRXdJeeEh1lcDy6OzP1KFpJriFUsMFRB1HMqoOZW%2bV3fDDUgtBhGwY2rEleQHFFnNF6XAibjDDjfraNLsAtrhsCvdvbRhuHLW0RmzNHLEoZZz6TY7SB6RcvJygBmsJ6Mr%2fKxKOY%3d">להצטרפות מהירה לחצו כאן<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+<div class="foot"><span>© הסטטוס במייל</span><span>מסונן. נקי. מרתק.</span></div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+  var d=document,R=d.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gm(n){var L=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']],s='';n%=1000;
+    while(n>0){if(n===15){s+='טו';break;}if(n===16){s+='טז';break;}for(var i=0;i<L.length;i++){if(L[i][0]<=n){s+=L[i][1];n-=L[i][0];break;}}}
+    return s.length>1?s.slice(0,-1)+'\u05F4'+s.slice(-1):s+'\u05F3';}
+  try{var ps={};new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date()).forEach(function(x){ps[x.type]=x.value;});
+    d.getElementById('hdate').textContent=gm(+ps.day)+' ב'+ps.month+' '+gm(+ps.year);}catch(e){}
+  if(reduce)return;
+  R.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  d.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=+el.dataset.to,suf=el.dataset.suf,t0=performance.now();
+    (function st(n){var k=Math.min(1,(n-t0)/1900),v=k>=1?to:Math.round(to*(1-Math.pow(2,-10*k)));el.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(st);})(t0);});},{threshold:.5});
+  d.querySelectorAll('[data-to]').forEach(function(el){co.observe(el);});
+
+  /* card stack tilt */
+  var stk=d.querySelector('.stack'),rig=d.querySelector('.rig');
+  addEventListener('pointermove',function(e){var r=stk.getBoundingClientRect();if(r.bottom<0)return;
+    var x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    rig.style.setProperty('--ry',(x*26).toFixed(2)+'deg');rig.style.setProperty('--rx',(-y*18).toFixed(2)+'deg');});
+
+  /* cursor */
+  var cur=d.querySelector('.cur'),cx=0,cy=0,tx=0,ty=0;
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;cur.classList.add('on');var a=e.target.closest&&e.target.closest('a,button,.wr');cur.classList.toggle('big',!!a);});
+    (function lp(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';requestAnimationFrame(lp);})();
+  }
+  /* adv spotlight */
+  var adv=d.querySelector('.adv');
+  adv.addEventListener('pointermove',function(e){var r=adv.getBoundingClientRect();adv.style.setProperty('--ax',(e.clientX-r.left)+'px');adv.style.setProperty('--ay',(e.clientY-r.top)+'px');});
+
+  var G=d.querySelector('.prog'),MQ=d.querySelector('.mq .tr'),S=d.querySelector('.scene'),O=d.querySelector('.obj'),C=d.querySelectorAll('.caps li'),
+      H=d.querySelector('.hz'),RL=d.querySelector('.rail');
+  function cl(x){return x<0?0:x>1?1:x;}
+  function sg(p,a,b){return cl((p-a)/(b-a));}
+  function eo(x){return 1-Math.pow(1-x,3);}
+  function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+  function prog(el,off){var r=el.getBoundingClientRect();return cl((off-r.top)/(r.height-innerHeight+off));}
+  var tk=false,vel=0,lastY=scrollY,mqx=0;
+  function frame(){
+    tk=false;var y=scrollY,vh=innerHeight,w=innerWidth,top=w<=600?64:72;
+    G.style.setProperty('--sp',(y/(R.scrollHeight-vh)).toFixed(4));
+    /* marquee follows scroll */
+    var mw=MQ.scrollWidth/3;mqx=(y*.6)%mw;MQ.style.setProperty('--mx',mqx.toFixed(1)+'px');
+    /* inbox scene */
+    var p=prog(S,top);
+    var k=w<1000?Math.min(1,(w-24)/400,(vh-top-250)/640):Math.min(1.1,(vh-top-30)/640);O.style.setProperty('--k',Math.max(.5,k).toFixed(3));
+    var fl=eio(sg(p,.28,.55));
+    var v={'--ph':eo(sg(p,.02,.18)),'--sl':eo(sg(p,.36,.48)),'--px':(fl*(374-160)),'--py':(fl*(170-290)),'--pr':(-8+fl*8),'--ps':(1-fl*.84),
+      '--pa':p<.54?1:1-sg(p,.54,.57),'--th':sg(p,.53,.57),'--nt':eo(sg(p,.58,.66))*(1-sg(p,.76,.8)),'--op':eio(sg(p,.78,.94))};
+    O.style.setProperty('--px',v['--px'].toFixed(1)+'px');O.style.setProperty('--py',v['--py'].toFixed(1)+'px');O.style.setProperty('--pr',v['--pr'].toFixed(2)+'deg');
+    ['--ph','--sl','--ps','--pa','--th','--nt','--op'].forEach(function(n){O.style.setProperty(n,v[n].toFixed(4));});
+    var ci=p<.4?0:p<.74?1:2;
+    C.forEach(function(li,j){li.classList.toggle('on',j===ci);var f=j<ci?1:j>ci?0:(ci===0?sg(p,0,.4):ci===1?sg(p,.4,.74):sg(p,.74,1));li.style.setProperty('--f',f.toFixed(3));});
+    /* horizontal */
+    var hp=prog(H,top),max=RL.scrollWidth-w;RL.style.setProperty('--hx',(eio(hp)*max).toFixed(1)+'px');
+  }
+  function req(){if(!tk){tk=true;requestAnimationFrame(frame);}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  frame();
+})();
+</script>
+</body>
+</html>
